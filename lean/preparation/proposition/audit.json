@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty orthogonality relation is permitted and comparisons between equal indices remain governed by reflexivity of the order.",
+      "clause": "oposet",
+      "conclusion": "Lean expresses incomparability by excluding both order directions and gives downward closure in the first coordinate.",
+      "definitions": "The index order is a PartialOrder and orthogonality is a separate binary relation on the same carrier.",
+      "dependencies": "This clause uses PartialOrder and the relation properties in Oposet. Symmetry also gives downward closure in the second coordinate.",
+      "hypotheses": "The relation is symmetric and irreflexive, orthogonal pairs are incomparable, and orthogonality is downward closed.",
+      "nonvacuity": "A two-element chain with empty orthogonality satisfies all four fields and gives a nonempty index type.",
+      "quantifiers": "The two orthogonality implications quantify over every pair or triple of indices, with the hypotheses written as implications.",
+      "scope_and_credit": "Genevois defines exactly this oposet structure in Definition 2.1 on printed page 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a minimal index the strict lower set is empty. An upper index with one lower neighbor may act nontrivially on that factor while fixing its index.",
+      "clause": "factor_groups_and_lower_actions",
+      "conclusion": "The unit and multiplication fields make the maps an action. The inverse group element makes preservation equivalent to the two stated biconditionals.",
+      "definitions": "LowerIndex is the strict lower set. LowerAction describes a groupoid automorphism by permutation of objects and multiplicative equivalences of their groups.",
+      "dependencies": "LowerIndex, LowerAction and PreservesOrder encode the action data. The surrounding system adds the orthogonality preservation field.",
+      "hypotheses": "QuandleSystem supplies a nontrivial group at each index, an action at every upper index, and preservation of order and orthogonality.",
+      "nonvacuity": "The fixed two-factor chain uses nontrivial cyclic groups and the upper group acts by automorphisms of the lower group.",
+      "quantifiers": "For every upper index k, every b in G_k acts on every lower index and its whole factor, and preservation holds for every pair of lower indices.",
+      "scope_and_credit": "The action data and condition (1) are Genevois Definition 2.4 on page 8. The nontrivial-factor convention follows on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For fewer than three comparable indices the chain hypothesis is empty. This is part of the source condition.",
+      "clause": "quandle_compatibility",
+      "conclusion": "The left applies c after b. The right acts by the image of b under c on the image of a under c, matching the displayed equality.",
+      "definitions": "The operations act on tagged factor elements, so equality of dependent pairs in the disjoint union compares both the landing index and value.",
+      "dependencies": "The clause uses LowerAction.apply and PreservesOrder to form the dependent pairs without identifying distinct factor carriers.",
+      "hypotheses": "Transitivity places the images needed on the left below k. Order preservation places the image of i below the image of j for the right-hand action.",
+      "nonvacuity": "A strict three-element chain with nontrivial factors and trivial actions realizes the hypotheses and checks the equality for all factor elements.",
+      "quantifiers": "Every strict chain i < j < k and every triple a in G_i, b in G_j and c in G_k is covered.",
+      "scope_and_credit": "The equality is condition (2) of Genevois Definition 2.4 on printed page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair that is incomparable and nonorthogonal contributes no cross-factor relator. The coproduct supplies the internal relations of every factor.",
+      "clause": "presentation_quotient",
+      "conclusion": "Killing each word of the form left times right inverse imposes ab = ba and ab = b(b star a), with b on the left of the acted element.",
+      "definitions": "The ambient group is the coproduct of the groups modulo the normal closure of the relator set, with factor maps through the quotient.",
+      "dependencies": "The Lean quotient uses Monoid.CoprodI and Subgroup.normalClosure. QuotientGroup.mk' composed with the coproduct inclusion gives each canonical factor homomorphism.",
+      "hypotheses": "The commuting relator requires i orthogonal to j. The twisted relator requires i strictly below j and uses the action of b on the lower factor.",
+      "nonvacuity": "An orthogonal pair gives commuting relators and a comparable pair gives twisted relators, so systems permitted by the source can realize both branches.",
+      "quantifiers": "The relator set ranges over every ordered pair of indices and every choice of a and b in their respective factor groups.",
+      "scope_and_credit": "The two relator families are Genevois Definition 2.4 on page 9. Example 2.6 illustrates the action direction for two comparable indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset gives the trivial subgroup and the full subset gives the whole product. Equal standard parabolics may come from distinct subsets.",
+      "clause": "standard_and_conjugate_parabolics",
+      "conclusion": "The input and output maps all use the same definition of parabolic subgroup and send x to gxg inverse for the chosen conjugator g.",
+      "definitions": "Subgroup.closure of the set of factor images gives the generated subgroup. Mapping by MulAut.conj gives its conjugate inside the same quotient.",
+      "dependencies": "The subgroup closure uses the canonical factor maps, and each conjugate uses the automorphism of the quotient group induced by its conjugator.",
+      "hypotheses": "The chosen indices lie in the given system and all generators are their images through the canonical factor homomorphisms.",
+      "nonvacuity": "In a singleton-index system with a nontrivial factor, the empty subset and the singleton give distinct standard parabolics.",
+      "quantifiers": "For any subset of indices the generating set uses all elements of each chosen factor, and each group element is available as a conjugator.",
+      "scope_and_credit": "Genevois Definition 2.13 on printed page 12 gives generation by a subset of factors and then allows every conjugate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inputs may coincide and either subset may be empty or full. The conclusion has the same witness types in those cases.",
+      "clause": "universal_inputs_and_existential_witnesses",
+      "conclusion": "For each chosen pair of parabolics the proposition asks for a new subset and element that can depend on that pair.",
+      "definitions": "The input and output index subsets all have type Set I, and the three conjugating elements all lie in the one quandle product of S.",
+      "dependencies": "The universal statement is assembled from the preceding definitions without depending on a geometric model or the later refutation.",
+      "hypotheses": "The system data supplies the source axioms. There is no hypothesis of finite factors, stable subsets or trivial holonomy.",
+      "nonvacuity": "The allowed systems include finite and infinite index sets in Type. The fixed example uses two indices and distinct conjugators.",
+      "quantifiers": "I, its partial order, the family of groups and the full system come first, then arbitrary J, L, g and h, followed by existential T and k.",
+      "scope_and_credit": "Genevois asks about two arbitrary parabolic subgroups on page 47. The fixed Lean carriers are in Type, matching the upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With coincident inputs the same subgroup is a possible witness. A trivial intersection can use the empty subset as witness.",
+      "clause": "intersection_equality",
+      "conclusion": "The equality identifies the intersection with a single parabolic subgroup. It asserts both inclusions and preserves the affirmative direction.",
+      "definitions": "The infimum of two subgroups of the same group is their set-theoretic intersection, equipped with its subgroup structure.",
+      "dependencies": "The target uses Subgroup.map, MulAut.conj and subgroup infimum. The separate proof refers to the fixed negation of the upstream claim.",
+      "hypotheses": "Both inputs and the proposed output are conjugates of standard parabolics in the same quandle product, with independent input conjugators.",
+      "nonvacuity": "The fixed counterexample instantiates the universal inputs and shows that every output subset and conjugator fail for that pair.",
+      "quantifiers": "The two input subgroups are fixed by the universally chosen data and both output witnesses are quantified existentially before the equality.",
+      "scope_and_credit": "Genevois posed the yes-or-no question on page 47. This clause fixes its affirmative proposition. TrureTuring is credited for the subsequent Lean refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af418739d8463abef3e49f22a69d55f58ae137997e2364ae3a1c02ac272ebb25",
+  "repository": "lean4human/L4H-20261210-021231-195B-GenevoisQ94ParabolicIntersection",
+  "reviewer_operation": "site-review-OruolzjSoJYFxuaRphRi3l3V5aty7MgiXXQh_CRo8Lg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions cover Question 9.4 and Definitions 2.1, 2.4 and 2.13 of the fixed paper. The seven clauses cover the index axioms, both action requirements, the factor convention, both relator families, generation and conjugation of parabolics, and the full order of quantifiers and subgroup equality. Corollary 3.7 is credited for its stable standard case. The positive target and the later TrureTuring negation retain their respective directions and provenance.",
+  "source_digest": "5e83b88e3b67c0d8bd1c93703da6e2a55b5d5696e90bcdc071159a7559d57ac5",
+  "target_id": "proposition"
+}
