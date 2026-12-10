@@ -24,6 +24,30 @@
           "value": "此题考察图积中已知的抛物子群交性质能否推广到 quandle 积中标准抛物子群的任意共轭。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty and full subsets, repeated input subgroups and the empty strict lower set are all admitted. When no strict triple exists the compatibility condition is vacuous.",
+        "correspondence": {
+          "conclusion": "One standard parabolic and one conjugator must witness the subgroup equality for every chosen pair of input parabolics.",
+          "correspondence": "In Lean subgroup map under MulAut.conj realizes conjugation and infimum realizes intersection. The factor maps and subgroup closure reproduce the source definitions.",
+          "definitions": "Definitions 2.1, 2.4 and 2.13 give the ordered and orthogonal index data, the action and presentation quotient, and the standard and conjugate parabolics.",
+          "hypotheses": "The source requires the oposet axioms, the lower actions with the quandle law, and nontrivial factors under its standing convention.",
+          "reviewer": "site-review-OruolzjSoJYFxuaRphRi3l3V5aty7MgiXXQh_CRo8Lg",
+          "scope": "The target covers arbitrary index sets and factor groups in Type. The general question and the paper’s stable-standard case have separate source locators.",
+          "source_statement": "Question 9.4 on printed page 47 asks whether an intersection of two arbitrary parabolic subgroups in a quandle product is again parabolic."
+        },
+        "dependencies": "The target depends on Mathlib’s group coproduct, normal closure, quotient and subgroup operations. The solution separately imports the fixed TrureTuring declaration.",
+        "domains": "Order and orthogonality live on I. All subsets live in Set I, actions live on the groups below their acting indices, and all conjugators live in the one quotient group.",
+        "evidence": {
+          "audit_sha256": "3c5fdbcd88d4903ec90d706993f5303d582df9aefbd7f0e9765fbcc9e29746ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af418739d8463abef3e49f22a69d55f58ae137997e2364ae3a1c02ac272ebb25"
+        },
+        "nonvacuity": "A singleton index with a nontrivial cyclic factor is a valid system. The fixed TrureTuring witness uses a two-element chain with cyclic factors of orders 16 and 4.",
+        "preparer": "site-publication-bd51f8a0bc322df92446b7a9dd9abe84a498b36e",
+        "reviewer": "site-review-OruolzjSoJYFxuaRphRi3l3V5aty7MgiXXQh_CRo8Lg",
+        "source_sha256": "5e83b88e3b67c0d8bd1c93703da6e2a55b5d5696e90bcdc071159a7559d57ac5",
+        "target_digest": "cfbf6a06b7facda0db7c14c89c39b94e1b3dca5ffb629e948bd7a68b88d62175"
+      },
       "source": {
         "authors": [
           "Anthony Genevois"
@@ -34,7 +58,7 @@
         "revision": "bd51f8a0bc322df92446b7a9dd9abe84a498b36e",
         "sha256": "5e83b88e3b67c0d8bd1c93703da6e2a55b5d5696e90bcdc071159a7559d57ac5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cfbf6a06b7facda0db7c14c89c39b94e1b3dca5ffb629e948bd7a68b88d62175"
     }
   }
