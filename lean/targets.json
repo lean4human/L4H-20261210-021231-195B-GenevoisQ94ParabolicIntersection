@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021231-195B-GenevoisQ94ParabolicIntersection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In every quandle product $Q=Q(I,\\mathcal{G},\\mathcal{A})$, is the intersection of any two parabolic subgroups again parabolic? Equivalently, for all subsets $J,L\\subseteq I$ and all $g,h\\in Q$, do there exist a subset $T\\subseteq I$ and an element $k\\in Q$ such that \n\n$$g\\langle J\\rangle g^{-1}\\cap h\\langle L\\rangle h^{-1}=k\\langle T\\rangle k^{-1}\\,?$$",
+          "title": "Genevois’s Question 9.4 on intersections of parabolic subgroups in quandle products",
+          "value": "The question tests whether the intersection property known for graph products extends to arbitrary conjugates of standard parabolic subgroups in quandle products."
+        },
+        "zh": {
+          "statement": "在任意 quandle 积 $Q=Q(I,\\mathcal{G},\\mathcal{A})$ 中，任意两个抛物子群的交是否仍为抛物子群？等价地，对任意子集 $J,L\\subseteq I$ 和任意 $g,h\\in Q$，是否存在子集 $T\\subseteq I$ 和元素 $k\\in Q$，使得\n\n$$g\\langle J\\rangle g^{-1}\\cap h\\langle L\\rangle h^{-1}=k\\langle T\\rangle k^{-1}\\,?$$",
+          "title": "Genevois 问题 9.4：quandle 积中抛物子群的交",
+          "value": "此题考察图积中已知的抛物子群交性质能否推广到 quandle 积中标准抛物子群的任意共轭。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anthony Genevois"
+        ],
+        "locator": "arXiv:2505.09194v1, §9, printed p. 47, Question 9.4, “Intersection of parabolic subgroups”.",
+        "path": "README.md",
+        "prior_credit": "Anthony Genevois posed Question 9.4. Corollary 3.7 gives the intersection formula for standard parabolic subgroups on stable subsets. TrureTuring’s fixed Lean declaration GenevoisQ94Settlement.result refutes the arbitrary-conjugate assertion using a two-factor quandle product of cyclic groups of orders $16$ and $4$.\n\nAnthony Genevois 提出问题 9.4。推论 3.7 给出稳定指标子集所生成的标准抛物子群的交公式。TrureTuring 的固定 Lean 声明 GenevoisQ94Settlement.result 使用由 $16$ 阶与 $4$ 阶循环群组成的二因子 quandle 积，给出任意共轭情形的反例。",
+        "revision": "bd51f8a0bc322df92446b7a9dd9abe84a498b36e",
+        "sha256": "5e83b88e3b67c0d8bd1c93703da6e2a55b5d5696e90bcdc071159a7559d57ac5"
+      },
+      "state": "preparing",
+      "target_digest": "cfbf6a06b7facda0db7c14c89c39b94e1b3dca5ffb629e948bd7a68b88d62175"
+    }
+  }
 }
